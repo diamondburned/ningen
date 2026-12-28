@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"log"
 	"os"
+	"slices"
 	"testing"
 
 	"github.com/diamondburned/arikawa/v3/discord"
@@ -108,5 +109,12 @@ func TestComputeListID(t *testing.T) {
 
 	if id := ComputeListID(perms); id != "3720633681" {
 		t.Fatal("Unexpected ID:", id, "expected", "3720633681")
+	}
+
+	// The order that the overwrites come in must not matter.
+	slices.Reverse(perms)
+
+	if id := ComputeListID(perms); id != "3720633681" {
+		t.Fatal("Unexpected ID for reversed overwrites:", id, "expected", "3720633681")
 	}
 }

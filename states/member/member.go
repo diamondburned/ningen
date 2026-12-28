@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"log/slog"
+	"slices"
 	"strconv"
 	"strings"
 	"sync"
@@ -658,6 +659,10 @@ func ComputeListID(overrides []discord.Overwrite) string {
 	for _, b := range denies {
 		input = append(input, "deny:"+b.String())
 	}
+
+	// Discord hashes the entries in sorted order, but the overwrites may come in
+	// any order.
+	slices.Sort(input)
 
 	mm3Input := strings.Join(input, ",")
 	return strconv.FormatUint(uint64(murmur3.StringSum32(mm3Input)), 10)
